@@ -23,7 +23,9 @@
   <div class="card">
     <div id="articleBadge" class="article der">der</div>
     <div id="word" class="word">Loading...</div>
-    <div id="meta" class="meta"></div>
+    <div id="meta" class="meta"></div><div id="example" class="stats"></div>
+<div id="exampleMeta" class="stats"></div>
+    
     <button class="primary" onclick="speakWord()">🔊 উচ্চারণ</button>
     <button class="primary" onclick="nextWord()">পরের শব্দ</button>
     <button class="ok" onclick="markKnown(true)">পারি</button>
@@ -59,7 +61,9 @@
       document.getElementById("meta").textContent = `উচ্চারণ: ${w.ipa} · অর্থ: ${w.bn}`;
       document.getElementById("quizResult").textContent = "";
       const okCount = Object.values(known).filter(Boolean).length;
-      document.getElementById("stats").textContent = `মোট শব্দ: ${words.length} | আয়ত্তে আছে: ${okCount}`;
+          document.getElementById("example").textContent = w.example_de ? `বাক্য: ${w.example_de} — ${w.example_bn || ""}` : "";
+    document.getElementById("exampleMeta").textContent = w.example_pron ? `বাক্যের উচ্চারণ: ${w.example_pron}` : "";
+        document.getElementById("stats").textContent = `মোট শব্দ: ${words.length} | আয়ত্তে আছে: ${okCount}`;
     }
     function nextWord() { idx = (idx + 1) % words.length; render(); }
     function markKnown(val) { known[words[idx].word] = val; localStorage.setItem("de_known", JSON.stringify(known)); nextWord(); }
