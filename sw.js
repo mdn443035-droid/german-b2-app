@@ -1,4 +1,4 @@
-const CACHE_NAME = "german-app-v2";
+const CACHE_NAME = "german-app-v3";
 const ASSETS = ["./", "./index.html", "./words.json", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
