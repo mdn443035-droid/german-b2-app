@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>German Trainer</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 32px auto; padding: 0 16px; background: #f5f7fb; }
+    .card { background: #fff; border-radius: 12px; padding: 22px; box-shadow: 0 6px 20px rgba(0,0,0,.06); }
+    .article { display: inline-block; padding: 4px 10px; border-radius: 999px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .der { background: #2563eb; } .die { background: #dc2626; } .das { background: #16a34a; }
+    .word { font-size: 2rem; font-weight: 700; margin: 6px 0; }
+    .meta { color: #475569; margin-bottom: 16px; }
+    button { padding: 10px 14px; border: 0; border-radius: 8px; cursor: pointer; margin: 4px 6px 4px 0; font-weight: 600; }
+    .primary { background: #0f172a; color: #fff; } .ok { background: #16a34a; color: #fff; } .warn { background: #ea580c; color: #fff; } .quiz-btn { background: #e2e8f0; color: #0f172a; }
+    .quiz { margin-top: 18px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+    .stats { margin-top: 14px; font-size: 0.95rem; color: #334155; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="articleBadge" class="article der">der</div>
+    <div id="word" class="word">Loading...</div>
+    <div id="meta" class="meta"></div>
+    <button class="primary" onclick="speakWord()">🔊 উচ্চারণ</button>
+    <button class="primary" onclick="nextWord()">পরের শব্দ</button>
+    <button class="ok" onclick="markKnown(true)">পারি</button>
+    <button class="warn" onclick="markKnown(false)">আবার দেখব</button>
+
+    <div class="quiz">
+      <div><strong>আর্টিকেল কুইজ:</strong> এই শব্দের সঠিক আর্টিকেল কোনটি?</div>
+      <div style="margin-top:8px;">
+        <button class="quiz-btn" onclick="checkArticle('der')">der</button>
+        <button class="quiz-btn" onclick="checkArticle('die')">die</button>
+        <button class="quiz-btn" onclick="checkArticle('das')">das</button>
+      </div>
+      <div id="quizResult" class="stats"></div>
+    </div>
+    <div id="stats" class="stats"></div>
+  </div>
+  <script>
+    let words = [], idx = 0;
+    const known = JSON.parse(localStorage.getItem("de_known") || "{}");
+
+    async function init() {
+      const res = await fetch("./words.json");
+      words = await res.json();
+      render();
+    }
+    function render() {
+      if (!words.length) return;
+      const w = words[idx];
+      const badge = document.getElementById("articleBadge");
+      badge.textContent = w.article;
+      badge.className = "article " + w.article;
+      document.getElementById("word").textContent = w.word;
+      document.getElementById("meta").textContent = `উচ্চারণ: ${w.ipa} · অর্থ: ${w.bn}`;
+      document.getElementById("quizResult").textContent = "";
+      const okCount = Object.values(known).filter(Boolean).length;
+      document.getElementById("stats").textContent = `মোট শব্দ: ${words.length} | আয়ত্তে আছে: ${okCount}`;
+    }
+    function nextWord() { idx = (idx + 1) % words.length; render(); }
+    function markKnown(val) { known[words[idx].word] = val; localStorage.setItem("de_known", JSON.stringify(known)); nextWord(); }
+    function speakWord() {
+      if (!("speechSynthesis" in window) || !words.length) return;
+      const u = new SpeechSynthesisUtterance(words[idx].word);
+      u.lang = "de-DE";
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    }
+    function checkArticle(choice) {
+      const correct = words[idx].article;
+      document.getElementById("quizResult").textContent =
+        choice === correct ? "সঠিক হয়েছে! ✅" : `ভুল, সঠিক আর্টিকেল হলো: ${correct}`;
+    }
+    init();
+  </script>
+</body>
+</html>
