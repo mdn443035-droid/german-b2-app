@@ -44,8 +44,8 @@
     let words = [], idx = 0;
     const known = JSON.parse(localStorage.getItem("de_known") || "{}");
 
-    async function init() {
-      const res = await fetch("./words.json");
+   async function init() {
+   const res = await fetch("./words.json?v=" + Date.now(), { cache: "no-store" });
       words = await res.json();
       render();
     }
