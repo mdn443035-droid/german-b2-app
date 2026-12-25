@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>German Trainer</title>
+  <title>German Trainer</title><link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#0f172a" />
+  
   <style>
     body { font-family: system-ui, sans-serif; max-width: 640px; margin: 32px auto; padding: 0 16px; background: #f5f7fb; }
     .card { background: #fff; border-radius: 12px; padding: 22px; box-shadow: 0 6px 20px rgba(0,0,0,.06); }
@@ -73,7 +75,10 @@
       document.getElementById("quizResult").textContent =
         choice === correct ? "সঠিক হয়েছে! ✅" : `ভুল, সঠিক আর্টিকেল হলো: ${correct}`;
     }
-    init();
+    init();if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js");
+    }
+    
   </script>
 </body>
 </html>
