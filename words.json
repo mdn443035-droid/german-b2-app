@@ -1,6 +1,22 @@
 [
   { "id": 1, "article": "der", "word": "Bahnhof", "ipa": "বানহফ", "bn": "রেলস্টেশন", "level": "B1" },
-  { "id": 2, "article": "die", "word": "Rechnung", "ipa": "রেখ্‌নুং", "bn": "বিল / হিসাব", "level": "B1" },
+  { "id": 2, "article": "die", "word": "Rechnung", "ipa": "রেখনুং", "bn": "বিল / হিসাব", "level": "B1" },
   { "id": 3, "article": "das", "word": "Gespräch", "ipa": "গেসপ্র্যাখ", "bn": "কথোপকথন", "level": "B1" },
-  { "id": 4, "article": "die", "word": "Erfahrung", "ipa": "এরফারুং", "bn": "অভিজ্ঞতা", "level": "B1" }
+  { "id": 4, "article": "die", "word": "Erfahrung", "ipa": "এরফা-রুং", "bn": "অভিজ্ঞতা", "level": "B1" },
+  { "id": 5, "article": "die", "word": "Entscheidung", "ipa": "এন্টশাইডুং", "bn": "সিদ্ধান্ত", "level": "B1" },
+  { "id": 6, "article": "die", "word": "Lösung", "ipa": "ল্যো-জুং", "bn": "সমাধান", "level": "B1" },
+  { "id": 7, "article": "der", "word": "Vertrag", "ipa": "ফেয়ার্ট্রাক", "bn": "চুক্তি", "level": "B1" },
+  { "id": 8, "article": "der", "word": "Vorschlag", "ipa": "ফোরশ্লাক", "bn": "প্রস্তাব", "level": "B1" },
+  { "id": 9, "article": "die", "word": "Aufgabe", "ipa": "আউফগাবে", "bn": "কাজ / দায়িত্ব", "level": "B1" },
+  { "id": 10, "article": "das", "word": "Ergebnis", "ipa": "এরগেবনিস", "bn": "ফলাফল", "level": "B1" },
+  { "id": 11, "article": "die", "word": "Meinung", "ipa": "মাইনুং", "bn": "মতামত", "level": "B1" },
+  { "id": 12, "article": "der", "word": "Grund", "ipa": "গ্রুন্ড", "bn": "কারণ", "level": "B1" },
+  { "id": 13, "article": "die", "word": "Hilfe", "ipa": "হিলফে", "bn": "সাহায্য", "level": "B1" },
+  { "id": 14, "article": "das", "word": "Problem", "ipa": "প্রোবলেম", "bn": "সমস্যা", "level": "B1" },
+  { "id": 15, "article": "die", "word": "Regel", "ipa": "রেগেল", "bn": "নিয়ম", "level": "B1" },
+  { "id": 16, "article": "der", "word": "Termin", "ipa": "টেরমিন", "bn": "নির্ধারিত সময় / অ্যাপয়েন্টমেন্ট", "level": "B1" },
+  { "id": 17, "article": "die", "word": "Umgebung", "ipa": "উমগেবুং", "bn": "পরিবেশ / আশপাশ", "level": "B1" },
+  { "id": 18, "article": "das", "word": "Verhalten", "ipa": "ফেরহালটেন", "bn": "আচরণ", "level": "B1" },
+  { "id": 19, "article": "die", "word": "Wahl", "ipa": "ভাল", "bn": "নির্বাচন / পছন্দ", "level": "B1" },
+  { "id": 20, "article": "der", "word": "Zweck", "ipa": "ৎস্বেক", "bn": "উদ্দেশ্য", "level": "B1" }
 ]
